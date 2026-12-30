@@ -1,9 +1,7 @@
-f = open("day4.txt")
+f = open("prueba.txt")
 codes = []
 n = 0
 contar = []
-
-file_path = 'day4.txt'
 
 def probar(code, loop):
     if("?" in loop):
@@ -12,7 +10,7 @@ def probar(code, loop):
                 l = 1
                 while((l*len(loop)+i)<len(code)):
                     element = code[l*len(loop)+i]
-                    if(element != "?" or element != " " or element != "\n"):
+                    if(element != "?" and element != " " and element != "\n"):
                         loop = loop[:i] + element + loop[i+1:]
                         break
                     else:
@@ -29,10 +27,16 @@ def probar(code, loop):
             return -1
     return len(loop)
 
-for i in range(0,3954):
+#solved issue on i = 106 => n = 219
+#solved issue at i = 153 => n = 316
+
+for i in range(0,1): #3954
     letters = ""
+    dif = ""
     code = f.readline()
     cadena = 0
+    if(i>150):
+        x = 2
     #print(code)
     l = len(code)
     start = False
@@ -44,6 +48,8 @@ for i in range(0,3954):
             break
         if(a!="?" and a!=" " and a!="\n"):
             letters = letters + code[j]
+            if(code[j] not in dif):
+                dif = dif + code[j]
             if(not start):
                start_pos = j
                start = True
@@ -53,32 +59,38 @@ for i in range(0,3954):
     if (diferentes<2):
         n = n + 1
     else:
-        hueco = code[start_pos:end_pos+1]
-        if("?" not in hueco):
-            cant = len(hueco)
-            n = n + cant
+        if(len(dif)==1):
+            n = n + 1
         else:
-            encontrado = False
-            for k in range(1, len(hueco)):
-                if(encontrado):
-                    break
-                for l in range(len(hueco)):
+            hueco = code[start_pos:end_pos+1]
+            if(3 == 5):
+            #if("?" not in hueco):
+                cant = len(hueco)
+                n = n + cant
+            else:
+                encontrado = False
+                for k in range(1, len(hueco)):
                     if(encontrado):
                         break
-                    if ((l+k)>len(hueco)-1):
-                        loop = hueco[l:]
-                        recogido = len(loop)
-                        loop = loop + hueco[:k+1-recogido]
-                    else:
-                        loop = hueco[l:l+k+1]
-                    num = probar(code, loop)
-                    if(num != -1):
-                        n = n + num
-                        encontrado = True    
+                    for l in range(len(hueco)):
+                        if(encontrado):
+                            break
+                        if ((l+k)>len(hueco)-1):
+                            loop = hueco[l:]
+                            recogido = len(loop)
+                            loop = loop + hueco[:k+1-recogido]
+                        else:
+                            loop = hueco[l:l+k+1]
+                        num = probar(code, loop)
+                        if(num != -1):
+                            n = n + num
+                            encontrado = True    
         
 print(n)
 
 #8228 is not the right answer...debug!!
+#8034 is not the answer...
+#7939 is not the answer.........
 
 #3930 is too low 
 #3950 is too low 
